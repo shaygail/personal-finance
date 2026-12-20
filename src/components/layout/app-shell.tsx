@@ -7,6 +7,7 @@ import { LogOut, Menu, Wallet, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { NAV, isActive } from "./nav";
+import { APP_NAME } from "@/lib/brand";
 
 export function AppShell({ name, children }: { name: string; children: React.ReactNode }) {
   const pathname = usePathname();
@@ -45,7 +46,7 @@ export function AppShell({ name, children }: { name: string; children: React.Rea
           <Wallet className="h-4 w-4 text-white" />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-white">My money</p>
+          <p className="text-sm font-semibold text-white">{APP_NAME}</p>
           <p className="truncate text-xs text-slate-400">{name}</p>
         </div>
       </div>
@@ -94,7 +95,7 @@ export function AppShell({ name, children }: { name: string; children: React.Rea
           >
             <Menu className="h-5 w-5" />
           </button>
-          <p className="text-sm font-semibold">My money</p>
+          <p className="text-sm font-semibold">{APP_NAME}</p>
         </header>
 
         <main className="flex-1 overflow-y-auto overscroll-contain">

@@ -7,6 +7,7 @@ import { Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/input";
+import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -43,7 +44,10 @@ export default function LoginPage() {
           <span className="flex h-9 w-9 items-center justify-center bg-emerald-600">
             <Wallet className="h-5 w-5 text-white" />
           </span>
-          <h1 className="text-xl font-semibold">My money</h1>
+          <div>
+            <h1 className="text-xl font-semibold">{APP_NAME}</h1>
+            <p className="text-xs text-slate-500">{APP_TAGLINE}</p>
+          </div>
         </div>
         <form onSubmit={onSubmit} className="space-y-4">
           <Field label="Email" htmlFor="email">

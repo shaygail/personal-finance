@@ -1,6 +1,7 @@
 {
-  "name": "My money",
-  "short_name": "My money",
+  "name": "Tidewell",
+  "short_name": "Tidewell",
+  "description": "Money in, money out, money kept.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
