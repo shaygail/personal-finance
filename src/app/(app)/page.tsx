@@ -51,7 +51,7 @@ export default async function OverviewPage() {
         <Card>
           <CardContent className="space-y-3 py-8 text-center">
             <p className="text-lg font-medium">Start by adding an account</p>
-            <p className="mx-auto max-w-md text-sm text-slate-500">
+            <p className="mx-auto max-w-md text-sm text-ink-muted">
               Add your everyday account, then upload a CSV statement from your bank’s internet banking, or connect
               Akahu for a live feed.
             </p>
@@ -68,7 +68,7 @@ export default async function OverviewPage() {
     <>
       <PageHeader title="Overview" description={`${monthLabel(thisMonth)} so far · day ${dayOfMonth}`} />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
         <Stat label="All accounts" value={<Money value={total} whole />} hint={`${active.length} account${active.length === 1 ? "" : "s"}`} />
         <Stat label="Money in" value={<Money value={totals.moneyIn} whole />} tone="in" hint="This month" />
         <Stat label="Money out" value={<Money value={totals.moneyOut} whole />} hint="This month" />
@@ -79,20 +79,20 @@ export default async function OverviewPage() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-12 grid gap-x-12 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>In and out, last 6 months</CardTitle>
-            <Link href="/transactions" className="text-sm text-emerald-700 hover:underline">
+            <Link href="/transactions" className="text-sm text-accent-ink hover:underline">
               Details
             </Link>
           </CardHeader>
           <CardContent>
             <InOutChart data={series.map((s) => ({ ...s, label: monthLabel(s.month, { short: true }) }))} />
             <details className="mt-3 text-sm">
-              <summary className="cursor-pointer text-slate-500">Show as a table</summary>
+              <summary className="cursor-pointer text-ink-muted">Show as a table</summary>
               <table className="tabular mt-2 w-full text-left">
-                <thead className="text-xs text-slate-500">
+                <thead className="text-xs text-ink-muted">
                   <tr>
                     <th className="py-1 font-medium">Month</th>
                     <th className="py-1 text-right font-medium">In</th>
@@ -102,7 +102,7 @@ export default async function OverviewPage() {
                 </thead>
                 <tbody>
                   {series.map((s) => (
-                    <tr key={s.month} className="border-t border-slate-100">
+                    <tr key={s.month} className="border-t border-line">
                       <td className="py-1">{monthLabel(s.month)}</td>
                       <td className="py-1 text-right">{formatCurrency(s.moneyIn)}</td>
                       <td className="py-1 text-right">{formatCurrency(s.moneyOut)}</td>
@@ -118,12 +118,12 @@ export default async function OverviewPage() {
         <Card>
           <CardHeader>
             <CardTitle>Funds</CardTitle>
-            <Link href="/funds" className="text-sm text-emerald-700 hover:underline">
+            <Link href="/funds" className="text-sm text-accent-ink hover:underline">
               Manage
             </Link>
           </CardHeader>
           <CardContent className="space-y-5">
-            {funds.length === 0 && <p className="text-sm text-slate-500">No funds yet.</p>}
+            {funds.length === 0 && <p className="text-sm text-ink-muted">No funds yet.</p>}
             {funds.map((f) => {
               const p = fundProgress(f, f.balance, now);
               const covered = f.kind === "emergency" ? monthsCovered(f.balance, avgSpend) : null;
@@ -134,12 +134,12 @@ export default async function OverviewPage() {
                     <p className="text-sm">
                       <Money value={f.balance} whole />
                       {p.target != null && (
-                        <span className="text-slate-500"> / {formatCurrency(p.target, { whole: true })}</span>
+                        <span className="text-ink-muted"> / {formatCurrency(p.target, { whole: true })}</span>
                       )}
                     </p>
                   </div>
                   {p.progress != null && <ProgressBar value={p.progress} color={f.color} className="mt-1.5" />}
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-ink-muted">
                     {covered != null
                       ? `Covers ${covered.toFixed(1)} months of spending`
                       : p.neededPerMonth
@@ -155,23 +155,23 @@ export default async function OverviewPage() {
         </Card>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-12 grid gap-x-12 lg:grid-cols-3">
         <Card>
           <CardHeader>
             <CardTitle>Coming up</CardTitle>
-            <Link href="/upcoming" className="text-sm text-emerald-700 hover:underline">
+            <Link href="/upcoming" className="text-sm text-accent-ink hover:underline">
               All
             </Link>
           </CardHeader>
           {soon.length === 0 ? (
             <Empty>Nothing regular due in the next two weeks.</Empty>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-line">
               {soon.slice(0, 7).map((r) => (
-                <li key={r.key} className="flex items-center justify-between gap-3 px-5 py-2.5">
+                <li key={r.key} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm">{r.label}</p>
-                    <p className="text-xs text-slate-500">{formatWeekday(r.nextDate)}</p>
+                    <p className="text-xs text-ink-muted">{formatWeekday(r.nextDate)}</p>
                   </div>
                   <Amount value={r.amount} className="text-sm" />
                 </li>
@@ -202,14 +202,14 @@ export default async function OverviewPage() {
                     <span className="tabular whitespace-nowrap">
                       {formatCurrency(c.spent, { whole: true })}
                       {c.budget != null && (
-                        <span className="text-slate-500"> / {formatCurrency(c.budget, { whole: true })}</span>
+                        <span className="text-ink-muted"> / {formatCurrency(c.budget, { whole: true })}</span>
                       )}
                     </span>
                   </div>
                   {c.budget != null && (
                     <ProgressBar
                       value={c.spent / c.budget}
-                      color={c.spent > c.budget ? "#dc2626" : c.color}
+                      color={c.spent > c.budget ? "#e08a7a" : c.color}
                       className="mt-1 h-1.5"
                     />
                   )}
@@ -222,7 +222,7 @@ export default async function OverviewPage() {
         <Card>
           <CardHeader>
             <CardTitle>Latest</CardTitle>
-            <Link href="/transactions" className="inline-flex items-center gap-1 text-sm text-emerald-700 hover:underline">
+            <Link href="/transactions" className="inline-flex items-center gap-1 text-sm text-accent-ink hover:underline">
               All <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </CardHeader>

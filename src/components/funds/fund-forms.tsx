@@ -26,8 +26,8 @@ export function MovementForm({ action }: { action: Action }) {
       <Button type="submit" variant="outline" disabled={pending}>
         Save
       </Button>
-      {state?.error && <p className="w-full text-xs text-red-600">{state.error}</p>}
-      {state?.ok && <p className="w-full text-xs text-emerald-700">{state.ok}</p>}
+      {state?.error && <p className="w-full text-xs text-danger">{state.error}</p>}
+      {state?.ok && <p className="w-full text-xs text-accent-ink">{state.ok}</p>}
     </form>
   );
 }
@@ -42,7 +42,7 @@ type FundValues = {
   color: string;
 };
 
-const COLORS = ["#dc2626", "#0891b2", "#059669", "#7c3aed", "#ea580c", "#db2777", "#475569"];
+const COLORS = ["#5b9bdb", "#7fb89a", "#d98a7e", "#d9a46f", "#b59ad6", "#6fc2b0", "#9aa3ae"];
 
 export function FundForm({
   action,
@@ -101,13 +101,13 @@ export function FundForm({
         )}
       </div>
       <fieldset>
-        <legend className="mb-1.5 text-sm font-medium text-slate-700">Colour</legend>
+        <legend className="mb-1.5 text-sm font-medium text-ink-soft">Colour</legend>
         <div className="flex gap-2">
           {COLORS.map((c) => (
             <label key={c} className="cursor-pointer">
               <input type="radio" name="color" value={c} defaultChecked={values.color === c} className="peer sr-only" />
               <span
-                className="block h-7 w-7 rounded-full ring-offset-2 peer-checked:ring-2 peer-checked:ring-slate-900 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500"
+                className="block h-7 w-7 rounded-full ring-offset-2 ring-offset-paper peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent"
                 style={{ backgroundColor: c }}
               />
               <span className="sr-only">{c}</span>
@@ -115,8 +115,8 @@ export function FundForm({
           ))}
         </div>
       </fieldset>
-      {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
-      {state?.ok && <p className="text-sm text-emerald-700">{state.ok}</p>}
+      {state?.error && <p className="text-sm text-danger">{state.error}</p>}
+      {state?.ok && <p className="text-sm text-accent-ink">{state.ok}</p>}
       <Button type="submit" disabled={pending}>
         {pending ? "Saving…" : isNew ? "Create fund" : "Save"}
       </Button>

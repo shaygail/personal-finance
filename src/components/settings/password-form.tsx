@@ -15,8 +15,8 @@ export function PasswordForm() {
       <Field label="New password" htmlFor="next" hint="At least 8 characters">
         <Input id="next" name="next" type="password" autoComplete="new-password" minLength={8} required />
       </Field>
-      {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
-      {state?.ok && <p className="text-sm text-emerald-700">{state.ok}</p>}
+      {state?.error && <p className="text-sm text-danger">{state.error}</p>}
+      {state?.ok && <p className="text-sm text-accent-ink">{state.ok}</p>}
       <Button type="submit" disabled={pending}>
         Change password
       </Button>

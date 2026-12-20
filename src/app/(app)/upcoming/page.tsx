@@ -28,28 +28,28 @@ export default async function UpcomingPage() {
         title="Coming up"
         description="Regular payments and pay, worked out from your past transactions. Something needs three payments before it shows here."
       />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-x-6">
         <Stat label="Regular money in" value={<Money value={monthlyIn} whole />} hint="A month" tone="in" />
         <Stat label="Regular bills" value={<Money value={monthlyOut} whole />} hint="A month" />
       </div>
 
-      <Card className="mt-6">
+      <Card className="mt-12">
         <CardHeader>
           <CardTitle>Next 30 days</CardTitle>
         </CardHeader>
         {next30.length === 0 ? (
           <Empty>Nothing regular due in the next 30 days.</Empty>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-line">
             {next30.map((r) => (
-              <li key={r.key} className="flex items-center gap-4 px-5 py-3">
+              <li key={r.key} className="flex items-center gap-4 py-3.5">
                 <div className="w-24 shrink-0">
                   <p className="text-sm font-medium">{formatWeekday(r.nextDate)}</p>
-                  <p className="text-xs text-slate-500">{when(r, now)}</p>
+                  <p className="text-xs text-ink-muted">{when(r, now)}</p>
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm">{r.label}</p>
-                  <p className="text-xs text-slate-500">{FREQ[r.frequency]}</p>
+                  <p className="text-xs text-ink-muted">{FREQ[r.frequency]}</p>
                 </div>
                 <Amount value={r.amount} className="text-sm font-medium" />
               </li>
@@ -58,7 +58,7 @@ export default async function UpcomingPage() {
         )}
       </Card>
 
-      <Card className="mt-6">
+      <Card className="mt-12">
         <CardHeader>
           <CardTitle>All regular payments</CardTitle>
         </CardHeader>
@@ -68,22 +68,22 @@ export default async function UpcomingPage() {
           <div className="table-scroll">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
-                  <th className="px-5 py-2.5 font-medium">Payee</th>
-                  <th className="px-5 py-2.5 font-medium">How often</th>
-                  <th className="px-5 py-2.5 font-medium">Last</th>
-                  <th className="px-5 py-2.5 font-medium">Next</th>
-                  <th className="px-5 py-2.5 text-right font-medium">Amount</th>
+                <tr className="label border-b border-line text-left">
+                  <th className="py-2.5 pr-4 font-medium">Payee</th>
+                  <th className="py-2.5 pr-4 font-medium">How often</th>
+                  <th className="py-2.5 pr-4 font-medium">Last</th>
+                  <th className="py-2.5 pr-4 font-medium">Next</th>
+                  <th className="py-2.5 text-right font-medium">Amount</th>
                 </tr>
               </thead>
               <tbody>
                 {all.map((r) => (
-                  <tr key={r.key} className="border-b border-slate-100 last:border-0">
-                    <td className="px-5 py-2.5">{r.label}</td>
-                    <td className="px-5 py-2.5 text-slate-600">{FREQ[r.frequency]}</td>
-                    <td className="whitespace-nowrap px-5 py-2.5 text-slate-600">{formatDay(r.lastDate, { year: false })}</td>
-                    <td className="whitespace-nowrap px-5 py-2.5 text-slate-600">{formatDay(r.nextDate, { year: false })}</td>
-                    <td className="px-5 py-2.5 text-right">
+                  <tr key={r.key} className="border-b border-line last:border-0">
+                    <td className="py-2.5 pr-4">{r.label}</td>
+                    <td className="py-2.5 pr-4 text-ink-soft">{FREQ[r.frequency]}</td>
+                    <td className="whitespace-nowrap py-2.5 pr-4 text-ink-soft">{formatDay(r.lastDate, { year: false })}</td>
+                    <td className="whitespace-nowrap py-2.5 pr-4 text-ink-soft">{formatDay(r.nextDate, { year: false })}</td>
+                    <td className="py-2.5 text-right">
                       <Amount value={r.amount} />
                     </td>
                   </tr>

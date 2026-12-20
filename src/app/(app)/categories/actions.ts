@@ -13,7 +13,7 @@ export async function saveCategory(id: string | null, _prev: CatState, formData:
   await assertUser();
   const name = String(formData.get("name") ?? "").trim();
   const kind = String(formData.get("kind") ?? "expense");
-  const color = /^#[0-9a-f]{6}$/i.test(String(formData.get("color"))) ? String(formData.get("color")) : "#64748b";
+  const color = /^#[0-9a-f]{6}$/i.test(String(formData.get("color"))) ? String(formData.get("color")) : "#9aa3ae";
   const budget = parseMoney(formData.get("monthlyBudget"));
   if (!name) return { error: "Name it." };
   if (!KINDS.includes(kind)) return { error: "Pick a type." };

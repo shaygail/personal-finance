@@ -21,7 +21,7 @@ export default async function CategoriesPage() {
     <>
       <PageHeader title="Categories" description="Sort spending into groups, set monthly budgets, and teach the app which payee goes where." />
 
-      <div className="space-y-6">
+      <div className="space-y-12">
         {GROUPS.map((g) => (
           <Card key={g.kind}>
             <CardHeader>
@@ -41,7 +41,7 @@ export default async function CategoriesPage() {
                     <form action={deleteCategory.bind(null, c.id)}>
                       <button
                         type="submit"
-                        className="mt-2.5 p-1 text-slate-400 hover:text-red-600"
+                        className="mt-2.5 p-1 text-ink-muted hover:text-danger"
                         aria-label={`Delete ${c.name}`}
                         title={c._count.transactions ? `${c._count.transactions} transactions will become “Not sorted”` : "Delete"}
                       >
@@ -61,7 +61,7 @@ export default async function CategoriesPage() {
           <CardContent>
             <CategoryRow
               action={saveCategory.bind(null, null)}
-              values={{ name: "", kind: "expense", color: "#64748b", monthlyBudget: "" }}
+              values={{ name: "", kind: "expense", color: "#9aa3ae", monthlyBudget: "" }}
               resetOnSave
               submitLabel="Add"
             />
@@ -73,19 +73,19 @@ export default async function CategoriesPage() {
             <CardTitle>Rules</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-ink-soft">
               New transactions whose description contains these words are sorted automatically. The longest match wins,
               so “uber eats” beats “uber”. Spaces and punctuation are ignored.
             </p>
             <RuleForm action={addRule} categories={categories.map((c) => ({ id: c.id, name: c.name }))} />
             <ul className="flex flex-wrap gap-2">
               {rules.map((r) => (
-                <li key={r.id} className="flex items-center gap-1.5 border border-slate-200 bg-slate-50 py-1 pl-2.5 pr-1 text-sm">
+                <li key={r.id} className="flex items-center gap-1.5 border border-line bg-paper-2 py-1 pl-2.5 pr-1 text-sm">
                   <CategoryDot color={r.category.color} />
                   <span>{r.pattern}</span>
-                  <span className="text-slate-400">→ {r.category.name}</span>
+                  <span className="text-ink-muted">→ {r.category.name}</span>
                   <form action={deleteRule.bind(null, r.id)}>
-                    <button type="submit" className="p-0.5 text-slate-400 hover:text-red-600" aria-label={`Delete rule ${r.pattern}`}>
+                    <button type="submit" className="p-0.5 text-ink-muted hover:text-danger" aria-label={`Delete rule ${r.pattern}`}>
                       <X className="h-3.5 w-3.5" />
                     </button>
                   </form>

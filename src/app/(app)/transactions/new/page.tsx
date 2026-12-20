@@ -20,7 +20,7 @@ export default async function NewTransactionPage() {
         <CardContent>
           {accounts.length === 0 ? (
             <div className="space-y-3 py-4">
-              <p className="text-sm text-slate-600">Add an account first (it can be a “Cash” wallet).</p>
+              <p className="text-sm text-ink-soft">Add an account first (it can be a “Cash” wallet).</p>
               <Link href="/accounts" className={buttonClass()}>
                 Add an account
               </Link>

@@ -65,12 +65,12 @@ export function CategoryCell({
   const [pending, start] = useTransition();
   const router = useRouter();
   const pattern = suggestPattern(description);
-  const color = categories.find((c) => c.id === value)?.color ?? "#d4d4d4";
+  const color = categories.find((c) => c.id === value)?.color ?? "#3a4048";
 
   return (
-    <div className="min-w-40">
+    <div className="min-w-0 flex-1">
       <div className="flex items-center gap-2">
-        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
         <CategorySelect
           categories={categories}
           value={value}
@@ -80,13 +80,13 @@ export function CategoryCell({
             setOffer(Boolean(v));
             start(() => setCategory(transactionId, v || null));
           }}
-          className={`w-full border-0 bg-transparent py-1 text-sm focus:ring-0 ${value ? "text-slate-800" : "text-amber-700"} ${pending ? "opacity-50" : ""}`}
+          className={`-my-1 w-full min-w-0 max-w-56 border-0 bg-transparent py-1 text-sm focus:outline-none focus:ring-1 focus:ring-line ${value ? "text-ink-soft" : "text-accent-ink"} ${pending ? "opacity-50" : ""}`}
         />
       </div>
       {offer && (
         <button
           type="button"
-          className="ml-4 text-left text-xs text-emerald-700 hover:underline"
+          className="ml-4 text-left text-xs text-accent-ink hover:underline"
           onClick={() => {
             setOffer(false);
             start(async () => {
@@ -99,7 +99,7 @@ export function CategoryCell({
           Always use this for “{pattern}”
         </button>
       )}
-      {message && <p className="ml-4 text-xs text-slate-500">{message}</p>}
+      {message && <p className="ml-4 text-xs text-ink-muted">{message}</p>}
     </div>
   );
 }

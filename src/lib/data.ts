@@ -120,7 +120,7 @@ export async function spendingByCategory(start: Date, end: Date) {
     return {
       categoryId: g.categoryId,
       name: cat?.name ?? "Not sorted yet",
-      color: cat?.color ?? "#d4d4d4",
+      color: cat?.color ?? "#3a4048",
       budget: cat?.monthlyBudget ?? null,
       spent: Math.max(0, spent),
     };

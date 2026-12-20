@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const field =
-  "w-full border border-slate-300 bg-white px-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm";
+  "w-full border border-line bg-transparent px-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-ink-muted focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:opacity-60 read-only:bg-paper-2/60 sm:text-sm";
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(field, "h-11 py-2 sm:h-10", className)} {...props} />;
@@ -16,7 +16,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn("mb-1.5 block text-sm font-medium text-slate-700", className)} {...props} />;
+  return <label className={cn("label mb-2 block", className)} {...props} />;
 }
 
 export function Field({
@@ -36,7 +36,7 @@ export function Field({
     <div className={className}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[13px] text-ink-muted">{hint}</p>}
     </div>
   );
 }

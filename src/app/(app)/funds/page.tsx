@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Plus, Settings2 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, PageHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, PageHeader } from "@/components/ui/card";
 import { Money, ProgressBar } from "@/components/ui/money";
 import { buttonClass } from "@/components/ui/button";
 import { MovementForm } from "@/components/funds/fund-forms";
@@ -25,13 +25,13 @@ export default async function FundsPage() {
 
   return (
     <>
-      <PageHeader title="Funds" description={<>Set aside so far: <Money value={total} whole className="font-medium text-slate-900" /></>}>
+      <PageHeader title="Funds" description={<>Set aside so far: <Money value={total} whole className="font-medium text-ink" /></>}>
         <Link href="/funds/new" className={buttonClass()}>
           <Plus className="h-4 w-4" /> New fund
         </Link>
       </PageHeader>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-x-12 lg:grid-cols-2">
         {funds.map((f) => (
           <FundCard key={f.id} fund={f} avgSpend={avgSpend} now={now} />
         ))}
@@ -71,8 +71,10 @@ function FundCard({ fund: f, avgSpend, now }: { fund: FundWithBalance; avgSpend:
         <div className="flex items-center gap-2.5">
           <span className="h-3 w-3 rounded-full" style={{ backgroundColor: f.color }} />
           <div>
-            <CardTitle>{f.name}</CardTitle>
-            <p className="text-xs text-slate-500">{KIND_LABEL[f.kind] ?? "Fund"}</p>
+            <h2 className="text-xl font-semibold text-ink">{f.name}</h2>
+            {KIND_LABEL[f.kind] && KIND_LABEL[f.kind].toLowerCase() !== f.name.toLowerCase() && (
+              <p className="label mt-0.5">{KIND_LABEL[f.kind]}</p>
+            )}
           </div>
         </div>
         <Link href={`/funds/${f.id}`} className={buttonClass("ghost", "sm")} aria-label={`Edit ${f.name}`}>
@@ -82,20 +84,20 @@ function FundCard({ fund: f, avgSpend, now }: { fund: FundWithBalance; avgSpend:
       <CardContent className="space-y-3">
         <div className="flex items-baseline justify-between">
           <Money value={f.balance} className="text-2xl font-semibold" />
-          {p.target != null && <span className="text-sm text-slate-500">of {formatCurrency(p.target, { whole: true })}</span>}
+          {p.target != null && <span className="text-sm text-ink-muted">of {formatCurrency(p.target, { whole: true })}</span>}
         </div>
         {p.progress != null && <ProgressBar value={p.progress} color={f.color} />}
         {lines.length > 0 && (
-          <ul className="space-y-0.5 text-sm text-slate-600">
+          <ul className="space-y-0.5 text-sm text-ink-soft">
             {lines.map((l) => (
               <li key={l}>{l}</li>
             ))}
           </ul>
         )}
-        <div className="border-t border-slate-100 pt-3">
+        <div className="border-t border-line pt-3">
           {f.accountId ? (
-            <p className="text-sm text-slate-500">
-              Follows the balance of <span className="font-medium text-slate-700">{f.account?.name}</span>.
+            <p className="text-sm text-ink-muted">
+              Follows the balance of <span className="font-medium text-ink-soft">{f.account?.name}</span>.
             </p>
           ) : (
             <MovementForm action={addMovement.bind(null, f.id)} />

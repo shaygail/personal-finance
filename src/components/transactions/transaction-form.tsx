@@ -35,12 +35,12 @@ export function TransactionForm({
   submitLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(action, undefined);
-  const select = "h-11 w-full border border-slate-300 bg-white px-3 text-base sm:h-10 sm:text-sm";
+  const select = "h-11 w-full border border-line bg-paper px-3 text-base sm:h-10 sm:text-sm";
 
   return (
     <form action={formAction} className="space-y-4">
       {bankLine && (
-        <p className="border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600">
+        <p className="border border-line bg-paper-2 px-3 py-2 text-sm text-ink-soft">
           This came from your bank, so the date, amount and account stay as the bank has them.
         </p>
       )}
@@ -78,7 +78,7 @@ export function TransactionForm({
       <Field label="Note" htmlFor="note">
         <Textarea id="note" name="note" defaultValue={values.note} rows={2} />
       </Field>
-      {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+      {state?.error && <p className="text-sm text-danger">{state.error}</p>}
       <div className="flex gap-2">
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : submitLabel}

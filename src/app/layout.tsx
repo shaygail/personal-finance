@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: `${APP_NAME}: ${APP_TAGLINE}`,
   applicationName: APP_NAME,
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: APP_NAME },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: APP_NAME },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
@@ -23,7 +23,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0f172a",
+  themeColor: "#111315",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -9,8 +9,8 @@ import type { AccountFormState } from "@/app/(app)/accounts/actions";
 type Action = (prev: AccountFormState, formData: FormData) => Promise<AccountFormState>;
 
 function Status({ state }: { state: AccountFormState }) {
-  if (state?.error) return <p className="text-sm text-red-600">{state.error}</p>;
-  if (state?.ok) return <p className="text-sm text-emerald-700">{state.ok}</p>;
+  if (state?.error) return <p className="text-sm text-danger">{state.error}</p>;
+  if (state?.ok) return <p className="text-sm text-accent-ink">{state.ok}</p>;
   return null;
 }
 
@@ -108,7 +108,7 @@ export function EditAccountForm({
       <Field label="Opening balance" htmlFor={`o-${name}`}>
         <Input id={`o-${name}`} name="openingBalance" inputMode="decimal" defaultValue={openingBalance.toFixed(2)} disabled={linked} />
       </Field>
-      <label className="flex h-10 items-center gap-2 text-sm text-slate-700">
+      <label className="flex h-10 items-center gap-2 text-sm text-ink-soft">
         <input type="checkbox" name="archived" defaultChecked={archived} /> Hide
       </label>
       <Button type="submit" variant="outline" disabled={pending}>

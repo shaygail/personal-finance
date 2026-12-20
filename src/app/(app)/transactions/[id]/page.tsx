@@ -40,7 +40,7 @@ export default async function EditTransactionPage({ params }: { params: Promise<
         </CardContent>
       </Card>
       <form action={deleteTransaction.bind(null, t.id)} className="mt-4">
-        <Button type="submit" variant="ghost" className="text-red-600 hover:bg-red-50">
+        <Button type="submit" variant="ghost" className="text-danger hover:bg-danger/10">
           Delete this transaction
         </Button>
       </form>

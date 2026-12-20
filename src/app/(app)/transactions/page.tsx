@@ -66,12 +66,12 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
         </Link>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-x-4">
         <Stat label="In" value={<Money value={totals.moneyIn} whole />} tone="in" />
         <Stat label="Out" value={<Money value={totals.moneyOut} whole />} />
         <Stat label="Left over" value={<Money value={totals.net} whole />} />
       </div>
-      <p className="mt-2 text-xs text-slate-500">Transfers between your own accounts aren’t counted as in or out.</p>
+      <p className="mt-2 text-xs text-ink-muted">Transfers between your own accounts aren’t counted as in or out.</p>
 
       <form className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5" action="/transactions">
         <input type="hidden" name="month" value={month} />
@@ -111,7 +111,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
       </form>
 
       {unsorted > 0 && sp.category !== "none" && (
-        <p className="mt-4 border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
+        <p className="mt-4 border-l-2 border-accent bg-paper-2 px-4 py-3 text-sm text-ink-soft">
           {unsorted} transaction{unsorted === 1 ? "" : "s"} this month {unsorted === 1 ? "isn’t" : "aren’t"} sorted yet.{" "}
           <Link href={link({ category: "none" })} className="font-medium underline">
             Sort them
@@ -119,48 +119,50 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
         </p>
       )}
 
-      <Card className="mt-4">
+      <Card className="mt-6">
         {transactions.length === 0 ? (
           <Empty>Nothing here for {monthLabel(month)}.</Empty>
         ) : (
-          <div className="table-scroll">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
-                  <th className="px-4 py-2.5 font-medium">Date</th>
-                  <th className="px-4 py-2.5 font-medium">Description</th>
-                  <th className="px-4 py-2.5 font-medium">Category</th>
-                  <th className="hidden px-4 py-2.5 font-medium md:table-cell">Account</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Amount</th>
-                </tr>
-              </thead>
-              <tbody>
-                {transactions.map((t) => (
-                  <tr key={t.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60">
-                    <td className="whitespace-nowrap px-4 py-2 text-slate-500">{formatDay(t.date, { year: false })}</td>
-                    <td className="max-w-72 px-4 py-2">
-                      <Link href={`/transactions/${t.id}`} className="line-clamp-2 hover:underline">
-                        {t.description}
-                      </Link>
-                      {t.note && <p className="truncate text-xs text-slate-500">{t.note}</p>}
-                    </td>
-                    <td className="px-4 py-1">
-                      <CategoryCell
-                        transactionId={t.id}
-                        description={t.description}
-                        categoryId={t.categoryId}
-                        categories={categories}
-                      />
-                    </td>
-                    <td className="hidden whitespace-nowrap px-4 py-2 text-slate-500 md:table-cell">{t.account.name}</td>
-                    <td className="px-4 py-2 text-right">
-                      <Amount value={t.amount} className={t.category?.kind === "transfer" ? "text-slate-400" : ""} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <>
+            {/* Column labels for wide screens */}
+            <div className="label hidden grid-cols-[5rem_1fr_13rem_9rem_8rem] gap-4 border-b border-line py-3 md:grid">
+              <span>Date</span>
+              <span>Description</span>
+              <span>Category</span>
+              <span>Account</span>
+              <span className="text-right">Amount</span>
+            </div>
+            <ul className="divide-y divide-line">
+              {transactions.map((t) => (
+                <li
+                  key={t.id}
+                  className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-3.5 md:grid-cols-[5rem_1fr_13rem_9rem_8rem] md:items-center md:py-2.5"
+                >
+                  <span className="hidden text-sm text-ink-muted md:block">{formatDay(t.date, { year: false })}</span>
+                  <div className="min-w-0">
+                    <Link href={`/transactions/${t.id}`} className="line-clamp-2 text-[15px] text-ink hover:underline md:text-sm">
+                      {t.description}
+                    </Link>
+                    {t.note && <p className="truncate text-xs text-ink-muted">{t.note}</p>}
+                  </div>
+                  <Amount
+                    value={t.amount}
+                    className={`text-right text-[15px] font-medium md:order-last md:text-sm ${t.category?.kind === "transfer" ? "text-ink-muted" : ""}`}
+                  />
+                  <div className="col-span-2 flex min-w-0 items-center gap-2 text-xs text-ink-muted md:col-span-1 md:block">
+                    <span className="shrink-0 md:hidden">{formatDay(t.date, { year: false })} ·</span>
+                    <CategoryCell
+                      transactionId={t.id}
+                      description={t.description}
+                      categoryId={t.categoryId}
+                      categories={categories}
+                    />
+                  </div>
+                  <span className="hidden truncate text-sm text-ink-muted md:block">{t.account.name}</span>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </Card>
     </>
