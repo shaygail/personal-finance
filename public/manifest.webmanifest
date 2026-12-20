@@ -1,7 +1,7 @@
 {
-  "name": "Tidewell",
-  "short_name": "Tidewell",
-  "description": "Money in, money out, money kept.",
+  "name": "Settle",
+  "short_name": "Settle",
+  "description": "Money, settled.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
