@@ -1,0 +1,9 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Migrations, then the seed (creates/updates your login from OWNER_EMAIL / OWNER_PASSWORD), then the app
+startCommand = "npx prisma migrate deploy && (npm run db:seed || echo 'Seed skipped') && npm run start"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
