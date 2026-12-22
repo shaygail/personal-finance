@@ -6,6 +6,7 @@
     "node": "22.x"
   },
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",

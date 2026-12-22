@@ -29,6 +29,16 @@ Money moved between your own accounts (to savings, paying the credit card) is sp
 
 ## Run it locally
 
+Needs Node 22 and Docker Desktop (running). Then one command does everything:
+
+```bash
+npm run setup
+```
+
+It creates `.env` (asking for the email and password you'll sign in with), installs packages, starts the database, prepares it, creates your login and starts the app at http://localhost:3000. Run it again any time to start the app; it fixes anything missing along the way. Add `-- --demo` the first time for six months of sample data.
+
+### By hand
+
 Needs Node 22 and PostgreSQL (`docker compose up -d` starts one).
 
 ```bash
