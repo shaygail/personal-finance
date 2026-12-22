@@ -1,43 +1,48 @@
 import { cn } from "@/lib/utils";
+import { APP_NAME } from "@/lib/brand";
 
-export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("border border-slate-200 bg-white", className)} {...props} />;
+/** A section divided by a hairline, not a box. */
+export function Card({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
+  return <section className={cn("border-t border-line", className)} {...props} />;
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn("flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5", className)}
-      {...props}
-    />
-  );
+  return <div className={cn("flex items-center justify-between gap-3 py-4", className)} {...props} />;
 }
 
+/** Section headings are small uppercase labels. */
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 className={cn("text-base font-semibold text-slate-900", className)} {...props} />;
+  return <h2 className={cn("label", className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("px-5 py-4", className)} {...props} />;
+  return <div className={cn("pb-6", className)} {...props} />;
 }
 
 export function PageHeader({
   title,
+  section,
   description,
   children,
 }: {
   title: string;
+  /** Corner label, e.g. "Funds" → "SETTLE / FUNDS" */
+  section?: string;
+  /** The page's one soft line */
   description?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
-        {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
+        <p className="label mb-4 hidden lg:block">
+          {APP_NAME} / {section ?? title}
+        </p>
+        <h1 className="text-[32px] font-semibold leading-[36px] tracking-tight text-ink sm:text-[40px] sm:leading-[44px]">{title}</h1>
+        {description && <p className="mt-2 font-serif text-lg italic text-ink-soft">{description}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
-    </div>
+    </header>
   );
 }
 
@@ -53,21 +58,16 @@ export function Stat({
   tone?: "in" | "out" | "neutral";
 }) {
   return (
-    <Card className="px-5 py-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p
-        className={cn(
-          "tabular mt-1 text-2xl font-semibold",
-          tone === "in" ? "text-emerald-700" : tone === "out" ? "text-slate-900" : "text-slate-900"
-        )}
-      >
+    <div className="border-t border-line pt-3">
+      <p className="label">{label}</p>
+      <p className={cn("tabular mt-2 text-[28px] font-semibold leading-8", tone === "in" ? "text-accent-ink" : "text-ink")}>
         {value}
       </p>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
-    </Card>
+      {hint && <p className="mt-1 text-[13px] text-ink-muted">{hint}</p>}
+    </div>
   );
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="px-5 py-8 text-center text-sm text-slate-500">{children}</p>;
+  return <p className="py-8 text-sm text-ink-muted">{children}</p>;
 }

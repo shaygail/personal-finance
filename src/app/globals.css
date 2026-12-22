@@ -1,31 +1,68 @@
 @import "tailwindcss";
 
+/* Calm dark theme, built for the phone: charcoal grounds, grey text, one blue accent,
+   hairlines instead of boxes (layout habits borrowed from STLL HAUS). */
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
-  --series-in: #257de0;
-  --series-out: #f47230;
+  color-scheme: dark;
+  --paper: #111315;
+  --paper-2: #1a1d21;
+  --sand: #22262b;
+  --ink: #eceef1;
+  --ink-soft: #b4bac2;
+  --ink-muted: #8a919b;
+  --line: #2a2f36;
+  --accent: #5b9bdb;
+  --accent-ink: #8db8e6;
+  --series-out: #c9ced4;
+  --danger: #e08a7a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: "Times New Roman", Times, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--paper-2);
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
+/* Small uppercase label: Geist Medium, +20% tracking */
+.label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+select {
+  accent-color: var(--ink);
 }

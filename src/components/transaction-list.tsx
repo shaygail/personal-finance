@@ -14,14 +14,14 @@ export type ListTransaction = {
 /** Compact list for the overview. */
 export function TransactionList({ items }: { items: ListTransaction[] }) {
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-line">
       {items.map((t) => (
         <li key={t.id}>
-          <Link href={`/transactions/${t.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-slate-50">
-            <CategoryDot color={t.category?.color ?? "#d4d4d4"} />
+          <Link href={`/transactions/${t.id}`} className="-mx-2 flex items-center gap-3 px-2 py-3 hover:bg-paper-2">
+            <CategoryDot color={t.category?.color ?? "#3a4048"} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm text-slate-900">{t.description}</p>
-              <p className="truncate text-xs text-slate-500">
+              <p className="truncate text-sm text-ink">{t.description}</p>
+              <p className="truncate text-xs text-ink-muted">
                 {formatDay(t.date, { year: false })} · {t.category?.name ?? "Not sorted"} · {t.account.name}
               </p>
             </div>

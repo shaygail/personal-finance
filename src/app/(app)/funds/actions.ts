@@ -19,7 +19,7 @@ function readFund(formData: FormData) {
   const dateRaw = String(formData.get("targetDate") ?? "").trim();
   const targetDate = dateRaw ? parseDayKey(dateRaw) : null;
   const accountId = String(formData.get("accountId") ?? "") || null;
-  const color = /^#[0-9a-f]{6}$/i.test(String(formData.get("color"))) ? String(formData.get("color")) : "#059669";
+  const color = /^#[0-9a-f]{6}$/i.test(String(formData.get("color"))) ? String(formData.get("color")) : "#5b9bdb";
 
   if (!name) return { error: "Give the fund a name." } as const;
   if (!KINDS.includes(kind)) return { error: "Pick a type." } as const;

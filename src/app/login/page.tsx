@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Logo } from "@/components/layout/logo";
 import { Field, Input } from "@/components/ui/input";
+import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,27 +37,27 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-slate-900 p-4">
-      <Card className="w-full max-w-sm p-6">
-        <div className="mb-6 flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center bg-emerald-600">
-            <Wallet className="h-5 w-5 text-white" />
-          </span>
-          <h1 className="text-xl font-semibold">My money</h1>
-        </div>
-        <form onSubmit={onSubmit} className="space-y-4">
+    <div className="flex min-h-[100dvh] flex-col bg-paper px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))]">
+      <div className="flex items-center gap-2.5">
+        <Logo className="h-7 w-7" />
+        <span className="text-sm font-semibold uppercase tracking-[0.16em]">{APP_NAME}</span>
+      </div>
+      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
+        <h1 className="text-[40px] font-semibold leading-[44px] tracking-tight">Welcome back.</h1>
+        <p className="mt-2 font-serif text-lg italic text-ink-soft">{APP_TAGLINE}</p>
+        <form onSubmit={onSubmit} className="mt-10 space-y-5">
           <Field label="Email" htmlFor="email">
             <Input id="email" name="email" type="email" autoComplete="email" required />
           </Field>
           <Field label="Password" htmlFor="password">
             <Input id="password" name="password" type="password" autoComplete="current-password" required />
           </Field>
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <Button type="submit" className="w-full" disabled={loading}>
+          {error && <p className="text-sm text-danger">{error}</p>}
+          <Button type="submit" size="lg" className="w-full" disabled={loading}>
             {loading ? "Signing in…" : "Sign in"}
           </Button>
         </form>
-      </Card>
+      </div>
     </div>
   );
 }

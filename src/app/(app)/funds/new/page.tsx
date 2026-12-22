@@ -14,7 +14,7 @@ export default async function NewFundPage() {
             isNew
             action={createFund}
             accounts={accounts}
-            values={{ name: "", kind: "savings", target: "", targetDate: "", monthlyContribution: "", accountId: "", color: "#059669" }}
+            values={{ name: "", kind: "savings", target: "", targetDate: "", monthlyContribution: "", accountId: "", color: "#5b9bdb" }}
           />
         </CardContent>
       </Card>

@@ -8,8 +8,8 @@ import type { CatState } from "@/app/(app)/categories/actions";
 type Action = (prev: CatState, formData: FormData) => Promise<CatState>;
 
 function Status({ state }: { state: CatState }) {
-  if (state?.error) return <p className="text-xs text-red-600">{state.error}</p>;
-  if (state?.ok) return <p className="text-xs text-emerald-700">{state.ok}</p>;
+  if (state?.error) return <p className="text-xs text-danger">{state.error}</p>;
+  if (state?.ok) return <p className="text-xs text-accent-ink">{state.ok}</p>;
   return null;
 }
 
@@ -37,7 +37,7 @@ export function CategoryRow({
         type="color"
         name="color"
         defaultValue={values.color}
-        className="h-10 w-9 cursor-pointer border border-slate-300 bg-white p-1"
+        className="h-10 w-9 cursor-pointer border border-line bg-paper p-1"
         aria-label="Colour"
       />
       <Input name="name" defaultValue={values.name} placeholder="Category name" aria-label="Name" required />

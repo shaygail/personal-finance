@@ -23,47 +23,47 @@ export default async function AccountsPage() {
     <>
       <PageHeader title="Accounts" description="Your bank accounts, cards and cash, and where their transactions come from." />
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((a) => (
-          <Card key={a.id} className="px-5 py-4">
+          <Card key={a.id} className="pb-6 pt-4">
             <p className="text-sm font-medium">{a.name}</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-muted">
               {[KIND[a.kind], a.institution, a.formattedAccount].filter(Boolean).join(" · ")}
             </p>
             <Money value={a.balance} className="mt-2 block text-xl font-semibold" />
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-muted">
               {a.bankBalanceAt ? `Bank balance at ${formatDay(a.bankBalanceAt)}` : `${a.count} transactions`}
             </p>
           </Card>
         ))}
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-12 grid gap-x-12 lg:grid-cols-2">
         <Card id="import">
           <CardHeader>
             <CardTitle>Import a bank statement</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-ink-soft">
               In internet banking, export your transactions as <strong>CSV</strong> and upload the file here. Works with
               ANZ, ASB, BNZ, Kiwibank, Westpac and most other banks.
             </p>
             {visible.length ? (
               <ImportForm action={importCsv} accounts={visible.map((a) => ({ id: a.id, name: a.name }))} />
             ) : (
-              <p className="text-sm text-slate-500">Add an account first.</p>
+              <p className="text-sm text-ink-muted">Add an account first.</p>
             )}
             {imports.length > 0 && (
-              <div className="border-t border-slate-100 pt-3">
-                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">Recent imports</p>
+              <div className="border-t border-line pt-3">
+                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-muted">Recent imports</p>
                 <ul className="space-y-1.5 text-sm">
                   {imports.map((b) => (
                     <li key={b.id} className="flex items-center justify-between gap-2">
                       <span className="min-w-0 truncate">
-                        {b.filename} <span className="text-slate-500">→ {b.account.name} · {b.inserted} added</span>
+                        {b.filename} <span className="text-ink-muted">→ {b.account.name} · {b.inserted} added</span>
                       </span>
                       <form action={undoImport.bind(null, b.id)}>
-                        <button className="text-xs text-red-600 hover:underline">Undo</button>
+                        <button className="text-xs text-danger hover:underline">Undo</button>
                       </form>
                     </li>
                   ))}
@@ -77,18 +77,18 @@ export default async function AccountsPage() {
           <CardHeader>
             <CardTitle>Live bank feed (Akahu)</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm text-slate-600">
+          <CardContent className="space-y-3 text-sm text-ink-soft">
             {akahu ? (
               <>
                 <p>Connected. Your accounts and transactions come in from Akahu.</p>
                 {lastSync && (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     Last sync {formatDay(lastSync.startedAt)}:{" "}
                     {lastSync.status === "success" ? `${lastSync.inserted} new` : lastSync.message ?? lastSync.status}
                   </p>
                 )}
                 <SyncButton action={runAkahuSync} />
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-muted">
                   Use either the feed or CSV imports for an account, not both, or lines may show twice.
                 </p>
               </>
@@ -97,8 +97,8 @@ export default async function AccountsPage() {
                 <p>
                   For transactions that arrive by themselves, create a free personal app at{" "}
                   <span className="font-medium">my.akahu.nz/developers</span>, connect your bank, and set{" "}
-                  <code className="bg-slate-100 px-1">AKAHU_APP_TOKEN</code> and{" "}
-                  <code className="bg-slate-100 px-1">AKAHU_USER_TOKEN</code> on the server.
+                  <code className="bg-paper-2 px-1">AKAHU_APP_TOKEN</code> and{" "}
+                  <code className="bg-paper-2 px-1">AKAHU_USER_TOKEN</code> on the server.
                 </p>
                 <p>Until then, CSV imports work just as well, a bit less often.</p>
               </>
@@ -107,7 +107,7 @@ export default async function AccountsPage() {
         </Card>
       </div>
 
-      <Card className="mt-6">
+      <Card className="mt-12">
         <CardHeader>
           <CardTitle>Add an account</CardTitle>
         </CardHeader>
@@ -117,14 +117,14 @@ export default async function AccountsPage() {
       </Card>
 
       {accounts.length > 0 && (
-        <Card className="mt-6">
+        <Card className="mt-12">
           <CardHeader>
             <CardTitle>Edit accounts</CardTitle>
           </CardHeader>
-          <CardContent className="divide-y divide-slate-100">
+          <CardContent className="divide-y divide-line">
             {accounts.map((a) => (
               <div key={a.id} className="py-3 first:pt-0 last:pb-0">
-                <p className="mb-2 text-xs text-slate-500">
+                <p className="mb-2 text-xs text-ink-muted">
                   {a.name}: worked out from transactions {formatCurrency(a.computedBalance)}
                   {a.archived ? " · hidden" : ""}
                 </p>

@@ -17,7 +17,7 @@ export default async function FundPage({ params }: { params: Promise<{ id: strin
   if (!fund) notFound();
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-2xl space-y-12">
       <PageHeader title={fund.name} />
       <Card>
         <CardContent>
@@ -45,16 +45,16 @@ export default async function FundPage({ params }: { params: Promise<{ id: strin
           {fund.movements.length === 0 ? (
             <Empty>Nothing added yet.</Empty>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-line">
               {fund.movements.map((m) => (
-                <li key={m.id} className="flex items-center gap-3 px-5 py-2.5">
+                <li key={m.id} className="flex items-center gap-3 py-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-sm">{m.note ?? (m.amount > 0 ? "Added" : "Taken out")}</p>
-                    <p className="text-xs text-slate-500">{formatDay(m.date)}</p>
+                    <p className="text-xs text-ink-muted">{formatDay(m.date)}</p>
                   </div>
                   <Amount value={m.amount} className="text-sm" />
                   <form action={deleteMovement.bind(null, m.id)}>
-                    <button type="submit" className="p-1.5 text-slate-400 hover:text-red-600" aria-label="Delete">
+                    <button type="submit" className="p-1.5 text-ink-muted hover:text-danger" aria-label="Delete">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </form>
@@ -66,7 +66,7 @@ export default async function FundPage({ params }: { params: Promise<{ id: strin
       )}
 
       <form action={archiveFund.bind(null, fund.id)}>
-        <Button type="submit" variant="ghost" className="text-red-600 hover:bg-red-50">
+        <Button type="submit" variant="ghost" className="text-danger hover:bg-danger/10">
           Remove this fund
         </Button>
       </form>

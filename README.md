@@ -1,4 +1,6 @@
-# My money
+# Settle
+
+*Money, settled.*
 
 A personal money tracker, built from the same stack as the STLL HAUS business app: see everything coming into and going out of your accounts, and keep an emergency fund, travel fund and savings on track.
 

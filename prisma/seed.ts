@@ -41,9 +41,9 @@ async function main() {
   if ((await db.fund.count()) === 0) {
     await db.fund.createMany({
       data: [
-        { name: "Emergency fund", kind: "emergency", color: "#dc2626", sortOrder: 0 },
-        { name: "Travel fund", kind: "travel", color: "#0891b2", sortOrder: 1 },
-        { name: "Savings", kind: "savings", color: "#059669", sortOrder: 2 },
+        { name: "Emergency fund", kind: "emergency", color: "#d98a7e", sortOrder: 0 },
+        { name: "Travel fund", kind: "travel", color: "#5b9bdb", sortOrder: 1 },
+        { name: "Savings", kind: "savings", color: "#7fb89a", sortOrder: 2 },
       ],
     });
     console.log("Funds: Emergency fund, Travel fund, Savings");
