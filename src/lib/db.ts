@@ -9,7 +9,9 @@ const globalForPrisma = globalThis as unknown as {
 function createClient(): PrismaClient {
   const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
-    max: 5,
+    // On Vercel every request can run in its own short-lived copy of the app,
+    // so each copy keeps one connection to stay under the database's limit.
+    max: process.env.VERCEL ? 1 : 5,
     idleTimeoutMillis: 20_000,
     keepAlive: true,
   });

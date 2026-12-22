@@ -9,6 +9,7 @@
     "setup": "node scripts/setup.mjs",
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "vercel-build": "prisma generate && prisma migrate deploy && (npm run db:seed || echo 'Seed skipped') && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "node --import tsx --test 'src/**/*.test.ts'",

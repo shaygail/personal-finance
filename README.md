@@ -78,6 +78,24 @@ To try it with six months of sample data first: `SEED_DEMO=1 npm run db:seed` on
 
 Each start runs migrations, then the seed (creates your login and the starting categories and funds; it never touches your transactions), then the app.
 
+## Deploy on Vercel too
+
+Vercel runs the app; the database stays on Railway. Both copies share the same data.
+
+1. In Railway, open the **Postgres** service → **Variables** and copy **`DATABASE_PUBLIC_URL`** (it contains `proxy.rlwy.net`). Vercel can't reach Railway's private address, so it needs this public one.
+2. In Vercel: **Add New → Project** → import this repo. It's detected as Next.js; leave the build settings as they are.
+3. Before deploying, add **Environment Variables**:
+
+| Variable | Value |
+|----------|-------|
+| `DATABASE_URL` | the `DATABASE_PUBLIC_URL` from step 1 |
+| `AUTH_SECRET` | the same value as on Railway, or a new random one |
+| `OWNER_EMAIL`, `OWNER_PASSWORD`, `OWNER_NAME` | the same as on Railway |
+
+4. Deploy. Vercel runs `npm run vercel-build`, which prepares the database, makes sure your login exists, then builds the app.
+
+Tip: in Vercel → **Settings → Functions**, set the region close to your Railway database's region so pages load faster.
+
 ## Development
 
 ```bash
