@@ -31,7 +31,7 @@ Money moved between your own accounts (to savings, paying the credit card) is sp
 
 ## Run it locally
 
-Needs Node 22 and Docker Desktop (running). Then one command does everything:
+Needs Node 22 and Docker Desktop (running), for a local database only; Railway doesn't use Docker. Then one command does everything:
 
 ```bash
 npm run setup
@@ -63,7 +63,7 @@ To try it with six months of sample data first: `SEED_DEMO=1 npm run db:seed` on
 ## Deploy on Railway
 
 1. New project → **PostgreSQL**.
-2. **New → GitHub repo** → this repo. The `Dockerfile` and `railway.toml` are picked up.
+2. **New → GitHub repo** → this repo. Railway builds it with its automatic Node builder, using the settings in `railway.toml`. No Docker needed.
 3. On the web service, set variables:
 
 | Variable | Value |
