@@ -1,0 +1,6 @@
+# Temporary: lets CodeRabbit review a pull request whose base isn't main.
+reviews:
+  auto_review:
+    enabled: true
+    base_branches:
+      - "review/.*"
