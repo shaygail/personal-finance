@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: personal-finance-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: money
+      POSTGRES_PASSWORD: money
+      POSTGRES_DB: personal_finance
+    volumes:
+      - personal_finance_pg:/var/lib/postgresql/data
+
+volumes:
+  personal_finance_pg:
