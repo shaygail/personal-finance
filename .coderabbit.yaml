@@ -1,0 +1,6 @@
+# Temporary: lets CodeRabbit review a pull request whose base is not main.
+reviews:
+  auto_review:
+    enabled: true
+    base_branches:
+      - "^cursor/coderabbit-review-base-2e68$"
